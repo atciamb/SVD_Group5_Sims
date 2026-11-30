@@ -85,7 +85,7 @@ OS4 = np.array([0.01, 0.13, 0.11])
 OS5 = np.array([0.098, 0.356, 0.014]) 
 OS6 = np.array([0.05, 0.15, 0.1])
 
-omega_i = OS4
+omega_i = OS1
 
 q_i = np.array([1, 0, 0, 0])     # normalized q
 
@@ -108,14 +108,26 @@ IS6 = np.array([
     [-150, -200, 960],
     ])
 
-I = IS6
 
-"""
-for i in range(I.size):
-    if I[i] >= sum(I) - I[i]:
-        raise ValueError('inertia values violate triangle inequality')
-            """
-        
+# 12U cubesat analytical inertia tensor (kg*m^2)
+
+length_x = .2263 # m
+length_y = .2263
+length_z = .366
+mass = 24 # kg
+
+Ixx = mass * 1/12 * (length_y**2 + length_z**2)
+Iyy = mass * 1/12 * (length_x**2 + length_z**2)
+Izz = mass * 1/12 * (length_x**2 + length_y**2)
+
+IS7 = np.array([
+    [Ixx, 0, 0],
+    [0, Iyy, 0],
+    [0, 0, Izz]
+    ])
+
+I = IS7
+
 
 state_vec_i = np.append(omega_i, q_i)
 
@@ -211,3 +223,6 @@ if export:
     )
 
     print(f"Saved sol_q.npy and sol_q.csv to {test_dir}")
+
+
+print(IS7)
